@@ -40,4 +40,18 @@ npm.cmd run build
 npm.cmd run preview
 ```
 
-배포 파일은 `dist/`에 생성됩니다. 현재는 로컬 템플릿이며 외부 호스팅에는 배포하지 않았습니다.
+배포 파일은 `dist/`에 생성됩니다. 로컬 미리보기에서는 터미널에 표시된 `/developer_portfolio/` 주소로 접속하세요.
+
+## GitHub Pages 배포
+
+배포 주소: https://mainform.github.io/developer_portfolio/
+
+1. GitHub 저장소의 **Settings → Pages → Build and deployment → Source**에서 **GitHub Actions**를 선택합니다.
+2. 이 변경 사항을 커밋하고 `main` 브랜치에 push합니다.
+3. **Actions** 탭에서 **Deploy portfolio to GitHub Pages** 작업이 성공했는지 확인합니다.
+
+이후 `main`에 push하면 `.github/workflows/deploy.yml`이 의존성 설치, 빌드, `dist/` 배포를 자동으로 실행합니다. **Actions → Deploy portfolio to GitHub Pages → Run workflow**로 수동 실행할 수도 있습니다. Pages 설정 전에 실행되어 실패했다면 설정 후 실패한 작업을 다시 실행하세요.
+
+`vite.config.js`는 빌드 시 `/developer_portfolio/`를 기본 경로로 사용하며, 이미지와 PDF 링크도 이 경로를 따릅니다. 개발 서버(`npm.cmd run dev`)는 기존처럼 `/`에서 실행됩니다. 저장소 이름이나 배포 도메인이 바뀌면 `base`도 새 주소에 맞춰 수정하세요.
+
+`node_modules/`와 `dist/`는 `.gitignore`에 포함되어 있으므로 커밋하지 않습니다.
